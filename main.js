@@ -153,9 +153,27 @@
     demo.classList.remove('play'); void demo.offsetWidth; demo.classList.add('play');
     if (user) stopCycle();
   };
-  const startCycle = () => { if (reduce || demoTimer) return; demoTimer = setInterval(() => showDemo((demoIdx + 1) % tabs.length), 3600); };
+  // Turning the page: the top sheet lifts away around its left edge and the next tool is on the page beneath.
+  let turnTok = 0;
+  const turn = (i, user) => {
+    if (reduce || !demo.animate || !demo.classList.contains('play')) return showDemo(i, user);
+    if (demo.classList.contains('turning')) return;
+    demo.classList.add('turning');
+    const tok = turnTok;
+    const out = demo.animate([
+      { transform: 'rotate(1.5deg) perspective(1600px) rotateY(0deg)', opacity: 1 },
+      { transform: 'rotate(1.5deg) perspective(1600px) rotateY(-100deg)', opacity: 0.2 }
+    ], { duration: 460, easing: 'cubic-bezier(.45,0,.7,.4)' });
+    out.onfinish = () => {
+      if (tok === turnTok) showDemo(i, user);
+      demo.animate([{ opacity: 0, transform: 'rotate(1.5deg) scale(.985)' }, { opacity: 1, transform: 'rotate(1.5deg)' }], { duration: 240, easing: 'ease-out' })
+        .onfinish = () => demo.classList.remove('turning');
+    };
+  };
+  demo.addEventListener('click', () => turn((demoIdx + 1) % tabs.length, true));
+  const startCycle = () => { if (reduce || demoTimer) return; demoTimer = setInterval(() => turn((demoIdx + 1) % tabs.length), 3600); };
   const stopCycle = () => { clearInterval(demoTimer); demoTimer = null; };
-  tabs.forEach((t, i) => t.addEventListener('click', () => showDemo(i, true)));
+  tabs.forEach((t, i) => t.addEventListener('click', () => { turnTok++; showDemo(i, true); }));
   const tabBox = $('.tabs');
   ['pointerenter', 'focusin'].forEach(ev => tabBox.addEventListener(ev, stopCycle));
   demo.addEventListener('pointerenter', stopCycle);
@@ -249,33 +267,35 @@
   if (matchMedia('(pointer: coarse)').matches) tryText.textContent = 'Your turn! Tap, then write';
   // Phones: Coppi peeks in from the edge while the writing demo is on screen, so it never covers the page.
   const phone = matchMedia('(max-width: 600px)'), dockEl = $('#coppiDock'), stageEl = $('.stage');
-  const seen = new Set(), footEl = $('.foot');
+  const seen = new Set();
   if (dockEl && stageEl) {
     const io = new IntersectionObserver(es => {
       es.forEach(en => en.isIntersecting ? seen.add(en.target) : seen.delete(en.target));
       dockEl.classList.toggle('tuck', seen.size > 0 && phone.matches);
     }, { threshold: 0.25 });
-    io.observe(stageEl); if (footEl) io.observe(footEl);
+    io.observe(stageEl);
   }
 
-  // Phones: as you scroll past it, the tablet folds down and becomes the black "coming soon" bar under it.
-  const device = $('.hero .device'), bar = $('.hero .stores');
-  if (device && bar) {
+  // Phones: no store buttons at first. As you scroll, the tablet folds down and becomes the "coming soon" bar.
+  const device = $('.hero .device'), bar = $('.hero .stores'), getBox = $('.hero .get');
+  if (device && bar && getBox) {
     const ghost = document.createElement('div');
     ghost.className = 'morph'; ghost.setAttribute('aria-hidden', 'true'); ghost.innerHTML = '<i></i>';
     body.appendChild(ghost);
     const mix = (a, b, t) => a + (b - a) * t;
+    const showGet = v => { getBox.style.opacity = v; getBox.style.visibility = v > 0 ? '' : 'hidden'; };
     let queued = false;
     const morph = () => {
       queued = false;
-      if (!phone.matches || reduce) { ghost.style.display = 'none'; device.style.opacity = ''; return; }
+      if (!phone.matches || reduce) { ghost.style.display = 'none'; device.style.opacity = ''; getBox.style.opacity = ''; getBox.style.visibility = ''; return; }
       const d = device.getBoundingClientRect(), b = bar.getBoundingClientRect();
       const p = Math.min(1, Math.max(0, (90 - d.top) / (d.height * 0.8)));
+      const e = p * p * (3 - 2 * p), land = Math.min(1, Math.max(0, (e - 0.72) / 0.28));
+      showGet(land);
       if (p <= 0) { ghost.style.display = 'none'; device.style.opacity = ''; return; }
-      const e = p * p * (3 - 2 * p);
       device.style.opacity = Math.max(0, 1 - p * 4);
-      ghost.style.display = 'block';
-      ghost.style.opacity = p >= 1 ? 0 : Math.min(1, p * 4) * (e > .8 ? (1 - e) / .2 : 1);
+      ghost.style.display = land >= 1 ? 'none' : 'block';
+      ghost.style.opacity = Math.min(1, p * 4) * (1 - land);
       ghost.style.left = mix(d.left, b.left, e) + 'px';
       ghost.style.top = mix(d.top, b.top, e) + 'px';
       ghost.style.width = mix(d.width, b.width, e) + 'px';
