@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.className = 'js';</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scribblo: every idea, beautifully kept</title>
+<meta name="description" content="Scribblo is a premium handwriting notebook for teachers, writers, students and everyday notes. Write, sketch, plan and teach on pages that grow with you, even without internet.">
+<meta name="theme-color" content="#F4F2EC">
+<meta property="og:title" content="Scribblo: every idea, beautifully kept">
+<meta property="og:description" content="The notebook for teachers, writers, students and everything in between.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fraunces:ital,opsz,wght@0,9..144,700;0,9..144,900;1,9..144,700&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Loader: Coppi's ink line writes the logo, then the sheet tears off -->
+<div class="loader" aria-hidden="true">
+  <div class="loader-in">
+    <svg class="loader-ink" viewBox="0 0 400 120">
+      <path d="M10 92 C 40 40, 62 14, 74 30 S 60 104, 84 100 S 116 26, 136 34 S 122 104, 150 96 S 186 32, 204 40 S 194 100, 222 94 S 262 46, 280 60 S 284 98, 306 90 C 330 80, 350 60, 390 64" />
+    </svg>
+    <p class="loader-word">scribblo</p>
+  </div>
+</div>
+
+<header class="top">
+  <a class="logo" href="#hello" aria-label="Scribblo home">
+    <svg viewBox="0 0 40 28" aria-hidden="true"><path d="M3 21c4-9 7-15 9-15s-2 16 1 16 5-14 8-14-1 13 2 13 6-11 9-11 2 9 5 9" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span>scribblo</span>
+  </a>
+  <a class="top-cta" href="#get">Get Scribblo</a>
+  <button type="button" class="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button>
+</header>
+
+<nav class="menu" id="menu" aria-label="Main" hidden>
+  <ol>
+    <li><a href="#who"><small>01</small>Who it's for</a></li>
+    <li><a href="#write"><small>02</small>Writing</a></li>
+    <li><a href="#class"><small>03</small>Classroom</a></li>
+    <li><a href="#organise"><small>04</small>Organise</a></li>
+    <li><a href="#anywhere"><small>05</small>Anywhere</a></li>
+    <li><a href="#get"><small>06</small>Get Scribblo</a></li>
+  </ol>
+  <p class="menu-foot">Apps for iPad, Android and the web are on the way.</p>
+</nav>
+
+<nav class="dots" aria-label="Sections">
+  <a href="#hello" data-for="hello">Hello</a>
+  <a href="#who" data-for="who">Who</a>
+  <a href="#write" data-for="write">Writing</a>
+  <a href="#class" data-for="class">Classroom</a>
+  <a href="#organise" data-for="organise">Organise</a>
+  <a href="#anywhere" data-for="anywhere">Anywhere</a>
+  <a href="#get" data-for="get">Get it</a>
+</nav>
+
+<!-- Coppi, the mascot (made in Google Flow): travels with you, hops between poses, dances when tapped -->
+<div class="coppi-dock" id="coppiDock">
+  <p class="bubble" id="bubble" aria-hidden="true">Psst&hellip; try writing on the tablet!</p>
+  <button type="button" class="coppi" id="coppi" aria-label="Coppi, the Scribblo mascot. Tap to make Coppi dance." aria-pressed="false">
+    <img class="pose" data-pose="wave" src="img/coppi-wave.webp?v=2" alt="" width="360" height="360">
+    <img class="pose" data-pose="glasses" src="img/coppi-glasses.webp?v=2" alt="" width="360" height="360">
+    <img class="pose" data-pose="pencil" src="img/coppi-pencil.webp?v=2" alt="" width="360" height="360">
+    <img class="pose" data-pose="cap" src="img/coppi-cap.webp?v=2" alt="" width="360" height="360">
+    <img class="pose" data-pose="folder" src="img/coppi-folder.webp?v=2" alt="" width="360" height="360">
+    <img class="pose" data-pose="tablet" src="img/coppi-tablet.webp?v=2" alt="" width="360" height="360">
+    <img class="pose" data-pose="jump" src="img/coppi-jump.webp?v=2" alt="" width="360" height="360">
+    <img class="pose" data-pose="groove" src="img/coppi-groove.webp?v=2" alt="" width="360" height="360">
+    <span class="coppi-shadow" aria-hidden="true"></span>
+  </button>
+</div>
+
+<main>
+
+<!-- 1. HELLO -->
+<section id="hello" class="panel hero" data-bg="#F4F2EC" data-fg="#141414" data-say="Psst&hellip; try writing on the tablet!" data-pose="wave">
+  <div class="wrap hero-grid">
+    <div class="copy">
+      <p class="eyebrow reveal">The notebook for every kind of note</p>
+      <h1 class="big reveal"><span>Every idea,</span> <span><em>beautifully</em></span> <span>kept.</span></h1>
+      <p class="lede reveal">Write, sketch, plan and teach on pages that grow with you. Scribblo feels like paper, works without internet, and keeps every note in its place, whether you teach, write, study or just think out loud.</p>
+      <div class="get reveal">
+        <p class="get-cap"><i></i>Coming soon on</p>
+        <div class="stores" role="group" aria-label="Get Scribblo (coming soon)">
+          <a class="store" data-href="" href="#get" aria-disabled="true" aria-label="App Store, coming soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.5 2.1-3.6-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.1-1.2 2.9-2.4.9-1.4 1.3-2.7 1.3-2.8-.1 0-2.4-.9-2.4-4zM14 5.4c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.6 2.8-1.4z"/></svg><span><small>iPhone &amp; iPad</small>App Store</span></a>
+          <a class="store" data-href="" href="#get" aria-disabled="true" aria-label="Google Play, coming soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2.5 14.2 12 4 21.5c-.4-.2-.7-.7-.7-1.2V3.7c0-.5.3-1 .7-1.2zM15.6 13.4l2.6 2.5-11.6 6.6 9-9.1zM15.6 10.6 6.6 1.5l11.6 6.6-2.6 2.5zM19.6 8.9l2.4 1.4c.8.5.8 1.6 0 2.1l-2.4 1.4-2.8-2.8 2.8-2.1z"/></svg><span><small>Android</small>Google Play</span></a>
+          <a class="store" data-href="" href="#get" aria-disabled="true" aria-label="Web app, coming soon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2.5 12h19M12 2.5c3 3.2 3 15.8 0 19M12 2.5c-3 3.2-3 15.8 0 19" fill="none" stroke="currentColor" stroke-width="2"/></svg><span><small>Any computer</small>Web app</span></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="stage reveal">
+      <div class="device">
+        <div class="app" id="appScreen">
+          <div class="app-top">
+            <span class="ic">&lsaquo;</span><span class="ic">&middot;&middot;&middot;</span>
+            <span class="ic dim">&#8630;</span><span class="ic dim">&#8631;</span>
+            <span class="app-title"><b>Light &amp; shadows</b><small>Saved</small></span>
+            <span class="tools">
+              <i class="t on"><svg viewBox="0 0 24 24"><path d="M5 19l2-6 9-9 4 4-9 9z M5 19l6-2"/></svg></i>
+              <i class="t"><svg viewBox="0 0 24 24"><path d="M6 18l1-4 9-9 3 3-9 9z"/></svg></i>
+              <i class="t"><svg viewBox="0 0 24 24"><path d="M7 17l3-8 6-4 3 3-4 6-8 3zM7 17l-2 2"/></svg></i>
+              <i class="t"><svg viewBox="0 0 24 24"><path d="M5 15l8-8 6 6-5 5H8zM10 19h9"/></svg></i>
+              <i class="t sep"></i>
+              <i class="t"><svg viewBox="0 0 24 24"><path d="M5 15c0-6 10-9 13-5 2 3-3 6-6 4s0-8 5-8"/></svg></i>
+              <i class="t"><svg viewBox="0 0 24 24"><path d="M4 7h16v10H4zM8 7v3M12 7v4M16 7v3"/></svg></i>
+              <i class="t"><svg viewBox="0 0 24 24"><path d="M5 5h14v14H5z"/></svg></i>
+              <i class="t"><svg viewBox="0 0 24 24"><path d="M6 6h12M12 6v13"/></svg></i>
+              <i class="t"><svg viewBox="0 0 24 24"><path d="M4 6h16v12H4zM4 15l5-5 4 4 3-3 4 4"/></svg></i>
+            </span>
+            <span class="ic pill">+</span>
+          </div>
+          <div class="app-body">
+            <div class="rail" aria-hidden="true">
+                <i title="Pages"><svg viewBox="0 0 24 24"><path d="M8 4h9a2 2 0 0 1 2 2v12M5 7h9a1 1 0 0 1 1 1v12H6a1 1 0 0 1-1-1z"/></svg></i>
+                <i title="Bookmarks"><svg viewBox="0 0 24 24"><path d="M7 4h10v16l-5-4-5 4z"/></svg></i>
+                <i title="Calculator"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01"/></svg></i>
+                <i title="Timer"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="7"/><path d="M12 13V9.5M10 3h4"/></svg></i>
+                <i title="Video"><svg viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="M10.5 9.5v5l4-2.5z"/></svg></i>
+                <i title="Pictures"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="13" height="13" rx="2"/><circle cx="17" cy="16" r="3"/><path d="M19.2 18.2 21 20M6 15l3-3 3 3"/></svg></i>
+                <b></b>
+                <i title="Graph"><svg viewBox="0 0 24 24"><path d="M4 19l5-6 4 3 7-9"/></svg></i>
+                <i title="Circuit"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 4v16M4 9h4M4 15h4M12 9h4M12 15h4"/></svg></i>
+                <i title="Equation"><svg viewBox="0 0 24 24"><path d="M14 5c-2 0-2.5 1.2-3 4l-1.3 7c-.4 2.2-1.2 3-3 3M8 10h6M14.5 13l4 5M18.5 13l-4 5"/></svg></i>
+                <i title="3D"><svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg></i>
+              </div>
+            <div class="page" id="page">
+              <p class="hw h1" aria-hidden="true"><span>Light &amp; shadows</span></p>
+              <p class="hw h2" aria-hidden="true"><span>&bull; light travels in straight lines</span></p>
+              <p class="hw h3" aria-hidden="true"><span>&bull; an object blocks it &rarr; shadow</span></p>
+              <svg class="diagram" viewBox="0 0 320 130" aria-hidden="true">
+                <g class="sun"><circle class="draw" cx="46" cy="52" r="20"/><path class="draw d2" d="M46 18v-8M46 94v-8M12 52H4M88 52h-8M22 28l-6-6M70 28l6-6M22 76l-6 6M70 76l6 6"/></g>
+                <path class="ray" d="M70 60 L 300 116"/>
+                <path class="draw d3 ink" d="M190 116 V 82"/>
+                <path class="draw d3 shade" d="M190 116 H 300"/>
+                <path class="draw d3 ink thin" d="M150 120 H 310"/>
+              </svg>
+              <canvas id="pad" role="img" aria-label="Writing area: draw here with your pen, finger or mouse"></canvas>
+              <p class="try" id="tryHint">your turn &mdash; write here</p>
+            </div>
+            <div class="colours" role="toolbar" aria-label="Pick an ink colour">
+              <button type="button" class="ink-chip on" data-ink="#2563EB" aria-label="Blue ink"></button>
+              <button type="button" class="ink-chip" data-ink="#141414" aria-label="Black ink"></button>
+              <button type="button" class="ink-chip" data-ink="#E5372B" aria-label="Red ink"></button>
+              <button type="button" class="ink-chip hl" data-ink="hl" aria-label="Yellow highlighter"></button>
+              <button type="button" class="clear" id="clearInk" aria-label="Clear your writing">&times;</button>
+            </div>
+          </div>
+          <span class="pageno">Page 1/1</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="scroll-cue wrap"><span></span>Scroll</p>
+</section>
+
+<!-- 2. STRIP -->
+<div class="strip" aria-hidden="true">
+  <div class="row r1"><p>Lesson plans <i></i> <em>Lecture notes</em> <i></i> Journals <i></i> <em>Sketches</em> <i></i> Meeting notes <i></i> <em>To-do lists</em> <i></i> Worksheets <i></i> <em>Story drafts</em> <i></i></p><p>Lesson plans <i></i> <em>Lecture notes</em> <i></i> Journals <i></i> <em>Sketches</em> <i></i> Meeting notes <i></i> <em>To-do lists</em> <i></i> Worksheets <i></i> <em>Story drafts</em> <i></i></p></div>
+  <div class="row r2"><p><em>Revision sheets</em> <i></i> Mind maps <i></i> <em>Recipes</em> <i></i> Diagrams <i></i> <em>Ideas at 2&nbsp;a.m.</em> <i></i> Class boards <i></i> <em>Diaries</em> <i></i> Formulas <i></i></p><p><em>Revision sheets</em> <i></i> Mind maps <i></i> <em>Recipes</em> <i></i> Diagrams <i></i> <em>Ideas at 2&nbsp;a.m.</em> <i></i> Class boards <i></i> <em>Diaries</em> <i></i> Formulas <i></i></p></div>
+</div>
+
+<!-- 3. WHO -->
+<section id="who" class="panel" data-bg="#F4F2EC" data-fg="#141414" data-say="Pick your page. I'll keep it tidy." data-pose="glasses">
+  <div class="wrap">
+    <p class="eyebrow reveal">01 &mdash; Who it's for</p>
+    <h2 class="big reveal narrow"><span>Made for the way</span> <span>you think.</span></h2>
+    <ul class="people">
+      <li class="person p-teach reveal">
+        <figure class="art-fig"><img src="img/art-teach.webp" alt="A hand writing with chalk on a small blackboard" loading="lazy" decoding="async"></figure>
+        <h3>Teachers</h3>
+        <p>Plan lessons, mark up worksheets, and teach live from one notebook.</p>
+      </li>
+      <li class="person p-write reveal">
+        <figure class="art-fig"><img src="img/art-write.webp" alt="A hand writing with a fountain pen in a notebook beside a cup of coffee" loading="lazy" decoding="async"></figure>
+        <h3>Writers</h3>
+        <p>Drafts, outlines and margins full of second thoughts. Nothing gets lost.</p>
+      </li>
+      <li class="person p-study reveal">
+        <figure class="art-fig"><img src="img/art-study.webp" alt="A hand drawing an atom on a tablet beside books and a graduation cap" loading="lazy" decoding="async"></figure>
+        <h3>Students and educators</h3>
+        <p>Lecture notes, revision sheets and diagrams that finally make sense.</p>
+      </li>
+      <li class="person p-life reveal">
+        <figure class="art-fig"><img src="img/art-life.webp" alt="A hand ticking a checklist beside a plant and a sticky note" loading="lazy" decoding="async"></figure>
+        <h3>Everyday notes</h3>
+        <p>Lists, journals, recipes, sketches, and the idea that wakes you at 2 a.m.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- 4. WRITING -->
+<section id="write" class="panel" data-bg="#FF6B3D" data-fg="#141414" data-say="Hold the pen still and I'll tidy your shape!" data-pose="pencil">
+  <div class="wrap split">
+    <div class="copy">
+      <p class="eyebrow reveal">02 &mdash; Writing</p>
+      <h2 class="big reveal"><span>Writes like paper.</span> <span>Thinks like</span> <span>an app.</span></h2>
+      <p class="lede reveal">A smooth pen that feels your pressure, a highlighter that stays behind your words, and shapes that tidy themselves. Draw a rough circle, hold still, and it snaps into shape.</p>
+      <div class="tabs reveal" role="group" aria-label="Show a writing tool">
+        <button type="button" class="tab on" data-demo="pen" aria-pressed="true">Pen</button>
+        <button type="button" class="tab" data-demo="hl" aria-pressed="false">Highlighter</button>
+        <button type="button" class="tab" data-demo="shape" aria-pressed="false">Shapes</button>
+        <button type="button" class="tab" data-demo="lasso" aria-pressed="false">Lasso</button>
+        <button type="button" class="tab" data-demo="ruler" aria-pressed="false">Ruler</button>
+        <button type="button" class="tab" data-demo="text" aria-pressed="false">Text</button>
+        <button type="button" class="tab" data-demo="pic" aria-pressed="false">Pictures &amp; PDFs</button>
+      </div>
+    </div>
+    <div class="art demo reveal" aria-hidden="true">
+      <div class="sheet-card" id="demo" data-demo="pen">
+        <svg viewBox="0 0 440 320">
+          <defs><pattern id="rule" width="440" height="40" patternUnits="userSpaceOnUse"><path d="M0 39.5h440" stroke="#E7DFF5" stroke-width="2"/></pattern></defs>
+          <rect width="440" height="320" fill="url(#rule)"/>
+          <path d="M54 0v320" stroke="#FFC2AE" stroke-width="2"/>
+          <!-- pen -->
+          <g class="d-pen"><path class="dd" d="M80 150 C 100 90, 130 90, 132 130 S 110 200, 150 186 S 196 100, 214 134 S 214 196, 246 180 S 290 110, 310 140 S 330 190, 370 160" fill="none" stroke="#141414" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></g>
+          <!-- highlighter -->
+          <g class="d-hl"><rect class="hlbar" x="76" y="128" width="290" height="40" rx="8" fill="#FFE066"/><text x="86" y="160" font-family="Caveat, cursive" font-weight="700" font-size="44" fill="#141414">Photosynthesis</text></g>
+          <!-- shape -->
+          <g class="d-shape"><path class="wobble" d="M220 82 C 290 74, 310 140, 290 190 C 270 240, 170 246, 150 190 C 130 140, 160 88, 220 82" fill="none" stroke="#6A3BFF" stroke-width="7" stroke-linecap="round"/><circle class="perfect" cx="220" cy="164" r="78" fill="none" stroke="#6A3BFF" stroke-width="7"/></g>
+          <!-- lasso -->
+          <g class="d-lasso"><g class="moveme"><text x="110" y="170" font-family="Caveat, cursive" font-weight="700" font-size="52" fill="#141414">move me</text></g><path class="loop" d="M96 120 C 160 90, 300 96, 320 140 C 336 190, 200 206, 120 192 C 70 182, 70 134, 110 118" fill="none" stroke="#141414" stroke-width="3" stroke-dasharray="8 8"/></g>
+          <!-- ruler -->
+          <g class="d-ruler"><g class="rul" transform="rotate(-12 220 170)"><rect x="40" y="172" width="360" height="54" rx="8" fill="#FFF3D6" stroke="#141414" stroke-width="3"/><path d="M60 172v14M80 172v8M100 172v14M120 172v8M140 172v14M160 172v8M180 172v14M200 172v8M220 172v14M240 172v8M260 172v14M280 172v8M300 172v14M320 172v8M340 172v14M360 172v8M380 172v14" stroke="#141414" stroke-width="2"/><path class="dd" d="M52 166 H 388" stroke="#141414" stroke-width="6" stroke-linecap="round"/></g></g>
+          <!-- text -->
+          <g class="d-text"><rect x="80" y="110" width="290" height="90" rx="10" fill="#fff" stroke="#6A3BFF" stroke-width="3" stroke-dasharray="6 6"/><text x="100" y="168" font-family="Fraunces, serif" font-weight="900" font-size="34" fill="#141414" class="typed">Chapter 3</text><rect class="caret" x="282" y="138" width="3" height="38" fill="#6A3BFF"/></g>
+          <!-- picture -->
+          <g class="d-pic"><g class="photo"><rect x="110" y="60" width="220" height="170" rx="10" fill="#fff" stroke="#141414" stroke-width="3"/><rect x="124" y="74" width="192" height="122" rx="6" fill="#BFE3FF"/><path d="M124 196 l60 -56 l40 36 l30 -26 l62 46 z" fill="#1FA97A"/><circle cx="280" cy="104" r="14" fill="#FFCB45"/></g><path class="dd" d="M140 262 c 30 -20 60 -20 90 0 s 60 20 90 0" fill="none" stroke="#E5372B" stroke-width="6" stroke-linecap="round"/></g>
+        </svg>
+        <span class="demo-label" id="demoLabel">Pen</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. CLASSROOM -->
+<section id="class" class="panel" data-bg="#6A3BFF" data-fg="#FFFFFF" data-say="Equations, graphs, circuits&hellip; class just got fun." data-pose="cap">
+  <div class="wrap">
+    <div class="class-head">
+      <div>
+        <p class="eyebrow reveal">03 &mdash; Classroom</p>
+        <h2 class="big reveal"><span>Superpowers</span> <span>for the classroom.</span></h2>
+      </div>
+      <p class="lede reveal">Type an equation, plot a graph, build a circuit, or drop in one of 24 live 3D simulations, right next to your handwriting. Then share a link and teach live, even on weak Wi-Fi.</p>
+    </div>
+    <div class="tiles">
+      <article class="tile reveal">
+        <header><svg viewBox="0 0 24 24"><path d="M4 7h7M7.5 3.5v7M14 17h6M4 17l5-5M4 12l5 5"/></svg>Equation</header>
+        <div class="tile-body eqn"><span class="eq-x">x</span><span class="eq-eq">=</span><span class="frac"><span class="num"><span class="tw">&minus;b &plusmn; </span><span class="root"><span class="tw t2">b&sup2; &minus; 4ac</span></span></span><span class="den"><span class="tw t3">2a</span></span></span></div>
+      </article>
+      <article class="tile reveal">
+        <header><svg viewBox="0 0 24 24"><path d="M3 21h18M3 21V3M5 16c3-8 6-8 8-2s5 6 8-6"/></svg>Graph</header>
+        <div class="tile-body"><svg viewBox="0 0 240 130"><g stroke="#E3DDF7" stroke-width="1.5"><path d="M0 25h240M0 50h240M0 80h240M0 105h240M40 0v130M80 0v130M160 0v130M200 0v130"/></g><path d="M0 65h240M120 0v130" stroke="#141414" stroke-width="2.5"/><path class="trace" d="M0 65 C 20 10, 40 10, 60 65 S 100 120, 120 65 S 160 10, 180 65 S 220 120, 240 65" fill="none" stroke="#6A3BFF" stroke-width="5" stroke-linecap="round"/><circle class="tracer" r="7" fill="#FF6B3D" stroke="#141414" stroke-width="2.5"/></svg></div>
+      </article>
+      <article class="tile reveal">
+        <header><svg viewBox="0 0 24 24"><path d="M3 12h4M17 12h4M7 8v8M10 10v4M14 12h3"/></svg>Circuit</header>
+        <div class="tile-body"><svg viewBox="0 0 240 130"><path id="wire" d="M40 30 H 200 V 104 H 40 Z" fill="none" stroke="#141414" stroke-width="3.5" stroke-linejoin="round"/><rect x="96" y="20" width="30" height="20" fill="#fff"/><path d="M100 14v32M112 22v16" stroke="#141414" stroke-width="3.5"/><path d="M78 104 l7 -11 l9 22 l9 -22 l9 22 l9 -22 l7 11" fill="#fff" stroke="#141414" stroke-width="3.5" stroke-linejoin="round"/><circle class="glow" cx="200" cy="67" r="26" fill="#FFCB45"/><circle cx="200" cy="67" r="13" fill="#FFE27A" stroke="#141414" stroke-width="3.5"/><path d="M193 60l14 14M207 60l-14 14" stroke="#141414" stroke-width="2"/><circle class="e e1" r="4" fill="#6A3BFF"/><circle class="e e2" r="4" fill="#6A3BFF"/><circle class="e e3" r="4" fill="#6A3BFF"/><circle class="e e4" r="4" fill="#6A3BFF"/></svg></div>
+      </article>
+      <article class="tile reveal">
+        <header><svg viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="9" ry="3.5"/><ellipse cx="12" cy="12" rx="9" ry="3.5" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="3.5" transform="rotate(-60 12 12)"/></svg>3D simulation</header>
+        <div class="tile-body"><svg viewBox="0 0 240 130"><g fill="none" stroke="#141414" stroke-width="2.5"><ellipse cx="120" cy="65" rx="78" ry="24"/><ellipse cx="120" cy="65" rx="78" ry="24" transform="rotate(60 120 65)"/><ellipse cx="120" cy="65" rx="78" ry="24" transform="rotate(-60 120 65)"/></g><circle cx="120" cy="65" r="13" fill="#FF6B3D" stroke="#141414" stroke-width="3"/><circle class="el el1" r="6" fill="#6A3BFF" stroke="#141414" stroke-width="2"/><g transform="rotate(60 120 65)"><circle class="el el2" r="6" fill="#FFCB45" stroke="#141414" stroke-width="2"/></g><g transform="rotate(-60 120 65)"><circle class="el el3" r="6" fill="#1FA97A" stroke="#141414" stroke-width="2"/></g></svg></div>
+      </article>
+    </div>
+    <ul class="chips reveal"><li>Live class by link</li><li>24 simulations</li><li>Class timer</li><li>Calculator</li><li>Videos on the page</li></ul>
+  </div>
+</section>
+
+<!-- 6. ORGANISE -->
+<section id="organise" class="panel" data-bg="#F4F2EC" data-fg="#141414" data-say="Everything in its place. Even the doodles." data-pose="folder">
+  <div class="wrap split rev">
+    <div class="copy">
+      <p class="eyebrow reveal">04 &mdash; Organise</p>
+      <h2 class="big reveal"><span>Organised</span> <span>without trying.</span></h2>
+      <p class="lede reveal">Folders for every class, project or part of life, each in its own colour. Reorder pages, export the ones you need as a PDF, and pick up on any device where you left off.</p>
+      <ul class="facts reveal">
+        <li><b>Folders and colours</b>, with a menu on everything</li>
+        <li><b>Pages panel</b>: insert, duplicate, reorder, delete</li>
+        <li><b>Export to PDF</b>, all pages or just the ones you choose</li>
+        <li><b>Sync</b> across your devices when you sign in</li>
+      </ul>
+    </div>
+    <div class="art lib reveal" aria-hidden="true">
+      <div class="library">
+        <div class="lib-top"><b>All notebooks</b><span></span></div>
+        <div class="lib-grid">
+          <div class="folder f1"><i></i><b>Physics 9B</b><small>12 notebooks</small></div>
+          <div class="folder f2"><i></i><b>Novel</b><small>4 notebooks</small></div>
+          <div class="folder f3"><i></i><b>Journal</b><small>31 notebooks</small></div>
+          <div class="nb n1"><span></span><b>Light &amp; shadows</b></div>
+          <div class="nb n2"><span></span><b>Chapter 3</b></div>
+          <div class="nb n3 flyer"><span></span><b>Groceries</b></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. ANYWHERE -->
+<section id="anywhere" class="panel" data-bg="#141414" data-fg="#F4F2EC" data-say="No Wi-Fi? No problem. I keep writing." data-pose="tablet">
+  <div class="wrap">
+    <p class="eyebrow reveal">05 &mdash; Anywhere</p>
+    <h2 class="big reveal narrow"><span>Everywhere.</span> <span><em>Even offline.</em></span></h2>
+    <div class="devices reveal"><img src="img/art-devices-light.webp" alt="A phone, a tablet with a stylus and a laptop showing the same handwritten note, linked by dotted lines" loading="lazy" decoding="async" width="1400" height="644"></div>
+    <div class="three">
+      <div class="reveal"><b>Saved on your device first</b><p>Write on a train, in a basement lab, or anywhere the signal drops. Nothing waits for the internet.</p></div>
+      <div class="reveal"><b>Light on data</b><p>When you're back online, only the small changes travel, so sync and live class keep going on weak Wi-Fi.</p></div>
+      <div class="reveal"><b>Phone, tablet, computer</b><p>Pen, finger or mouse. The same notebook, wherever you pick it up.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 8. GET -->
+<section id="get" class="panel cta" data-bg="#FFCB45" data-fg="#141414" data-say="See you on the page!" data-pose="dance">
+  <div class="wrap center">
+    <p class="eyebrow reveal">Your next page is waiting</p>
+    <h2 class="big reveal"><span>Ready to pick</span> <span>up the pen?</span></h2>
+    <a class="badge reveal" href="#get" aria-label="Get Scribblo">
+      <svg viewBox="0 0 120 120" aria-hidden="true">
+        <defs><path id="ring" d="M60 60 m-46 0 a46 46 0 1 1 92 0 a46 46 0 1 1 -92 0"/></defs>
+        <text><textPath href="#ring" textLength="286" lengthAdjust="spacing">EVERY IDEA &bull; BEAUTIFULLY KEPT &bull; SCRIBBLO &bull;</textPath></text>
+      </svg>
+      <span aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span>
+    </a>
+    <div class="get reveal center-get">
+        <p class="get-cap"><i></i>Coming soon on</p>
+        <div class="stores" role="group" aria-label="Get Scribblo (coming soon)">
+          <a class="store" data-href="" href="#get" aria-disabled="true" aria-label="App Store, coming soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.5 2.1-3.6-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.1-1.2 2.9-2.4.9-1.4 1.3-2.7 1.3-2.8-.1 0-2.4-.9-2.4-4zM14 5.4c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.6 2.8-1.4z"/></svg><span><small>iPhone &amp; iPad</small>App Store</span></a>
+          <a class="store" data-href="" href="#get" aria-disabled="true" aria-label="Google Play, coming soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2.5 14.2 12 4 21.5c-.4-.2-.7-.7-.7-1.2V3.7c0-.5.3-1 .7-1.2zM15.6 13.4l2.6 2.5-11.6 6.6 9-9.1zM15.6 10.6 6.6 1.5l11.6 6.6-2.6 2.5zM19.6 8.9l2.4 1.4c.8.5.8 1.6 0 2.1l-2.4 1.4-2.8-2.8 2.8-2.1z"/></svg><span><small>Android</small>Google Play</span></a>
+          <a class="store" data-href="" href="#get" aria-disabled="true" aria-label="Web app, coming soon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2.5 12h19M12 2.5c3 3.2 3 15.8 0 19M12 2.5c-3 3.2-3 15.8 0 19" fill="none" stroke="currentColor" stroke-width="2"/></svg><span><small>Any computer</small>Web app</span></a>
+        </div>
+      </div>
+    <svg class="pencil" viewBox="0 0 120 420" aria-hidden="true">
+      <path d="M60 8 L84 80 L36 80 Z" fill="#FFF3D6" stroke="#141414" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M52 32 L60 8 L68 32 Z" fill="#141414"/>
+      <rect x="36" y="80" width="48" height="300" fill="#FF6B3D" stroke="#141414" stroke-width="3"/>
+      <path d="M52 80v300M68 80v300" stroke="#141414" stroke-width="2"/>
+      <rect x="34" y="370" width="52" height="40" rx="4" fill="#fff" stroke="#141414" stroke-width="3"/>
+    </svg>
+  </div>
+  <footer class="foot wrap">
+    <div>
+      <p class="small-caps">Explore</p>
+      <p><a href="#who">Who it's for</a><a href="#write">Writing</a><a href="#class">Classroom</a><a href="#organise">Organise</a></p>
+      <p class="fine">&copy; 2026 Scribblo.</p>
+    </div>
+    <div class="right">
+      <p class="small-caps">scribblo.cloud</p>
+      <p class="fine">Every idea, beautifully kept.</p>
+    </div>
+  </footer>
+</section>
+
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="main.js" defer></script>
+</body>
+</html>
