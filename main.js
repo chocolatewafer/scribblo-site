@@ -164,7 +164,7 @@
   }, { threshold: 0.35 }).observe(demo);
 
   // Try-it pen on the Scribblo screen: what you see while writing is what stays.
-  const pad = $('#pad'), hint = $('#tryHint'), ctx = pad.getContext('2d');
+  const pad = $('#pad'), hint = $('#tryHint'), tryText = $('#tryText'), ctx = pad.getContext('2d');
   let strokes = [], cur = null, ink = '#2563EB', dpr = 1;
   const size = () => {
     dpr = Math.min(devicePixelRatio || 1, 2);
@@ -213,7 +213,7 @@
   pad.addEventListener('pointerdown', e => {
     if (e.button > 0) return;
     if (e.pointerType === 'touch' && !pad.classList.contains('armed')) {
-      pad.classList.add('armed'); hint.textContent = 'now write with your finger'; hint.classList.remove('gone'); return;
+      pad.classList.add('armed'); tryText.textContent = 'Now write with your finger'; hint.classList.remove('gone'); return;
     }
     pad.setPointerCapture(e.pointerId);
     cur = { ink, hl: ink === 'hl', pts: [point(e)] };
@@ -246,5 +246,45 @@
   $('#clearInk').addEventListener('click', () => { strokes = []; redraw(); hint.classList.remove('gone'); });
   new ResizeObserver(size).observe(pad);
   new IntersectionObserver(([en]) => { if (!en.isIntersecting) pad.classList.remove('armed'); }).observe(pad);
-  if (matchMedia('(pointer: coarse)').matches) hint.textContent = 'tap here, then write';
+  if (matchMedia('(pointer: coarse)').matches) tryText.textContent = 'Your turn! Tap, then write';
+  // Phones: Coppi peeks in from the edge while the writing demo is on screen, so it never covers the page.
+  const phone = matchMedia('(max-width: 600px)'), dockEl = $('#coppiDock'), stageEl = $('.stage');
+  const seen = new Set(), footEl = $('.foot');
+  if (dockEl && stageEl) {
+    const io = new IntersectionObserver(es => {
+      es.forEach(en => en.isIntersecting ? seen.add(en.target) : seen.delete(en.target));
+      dockEl.classList.toggle('tuck', seen.size > 0 && phone.matches);
+    }, { threshold: 0.25 });
+    io.observe(stageEl); if (footEl) io.observe(footEl);
+  }
+
+  // Phones: as you scroll past it, the tablet folds down and becomes the black "coming soon" bar under it.
+  const device = $('.hero .device'), bar = $('.hero .stores');
+  if (device && bar) {
+    const ghost = document.createElement('div');
+    ghost.className = 'morph'; ghost.setAttribute('aria-hidden', 'true'); ghost.innerHTML = '<i></i>';
+    body.appendChild(ghost);
+    const mix = (a, b, t) => a + (b - a) * t;
+    let queued = false;
+    const morph = () => {
+      queued = false;
+      if (!phone.matches || reduce) { ghost.style.display = 'none'; device.style.opacity = ''; return; }
+      const d = device.getBoundingClientRect(), b = bar.getBoundingClientRect();
+      const p = Math.min(1, Math.max(0, (90 - d.top) / (d.height * 0.8)));
+      if (p <= 0) { ghost.style.display = 'none'; device.style.opacity = ''; return; }
+      const e = p * p * (3 - 2 * p);
+      device.style.opacity = Math.max(0, 1 - p * 4);
+      ghost.style.display = 'block';
+      ghost.style.opacity = p >= 1 ? 0 : Math.min(1, p * 4) * (e > .8 ? (1 - e) / .2 : 1);
+      ghost.style.left = mix(d.left, b.left, e) + 'px';
+      ghost.style.top = mix(d.top, b.top, e) + 'px';
+      ghost.style.width = mix(d.width, b.width, e) + 'px';
+      ghost.style.height = mix(d.height, b.height, e) + 'px';
+      ghost.style.borderRadius = mix(22, 18, e) + 'px';
+      ghost.style.setProperty('--in', mix(8, 5, e) + 'px');
+      ghost.style.setProperty('--screen', Math.max(0, 1 - e * 1.6));
+    };
+    const ask = () => { if (!queued) { queued = true; requestAnimationFrame(morph); } };
+    addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask); ask();
+  }
 })();

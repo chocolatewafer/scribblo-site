@@ -129,18 +129,23 @@
                 <i title="3D"><svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg></i>
               </div>
             <div class="page" id="page">
-              <p class="hw h1" aria-hidden="true"><span>Light &amp; shadows</span></p>
-              <p class="hw h2" aria-hidden="true"><span>&bull; light travels in straight lines</span></p>
-              <p class="hw h3" aria-hidden="true"><span>&bull; an object blocks it &rarr; shadow</span></p>
+              <p class="hw date" aria-hidden="true"><span>Mon, 7 Dec &middot; Science</span></p>
+              <p class="hw h1" aria-hidden="true"><span>Light &amp; Shadows</span></p>
+              <p class="hw h2" aria-hidden="true"><span>&#9312; Light travels in straight lines</span></p>
+              <p class="hw h3" aria-hidden="true"><span>&#9313; <mark>Opaque</mark> things block it &rarr; shadow</span></p>
               <svg class="diagram" viewBox="0 0 320 130" aria-hidden="true">
-                <g class="sun"><circle class="draw" cx="46" cy="52" r="20"/><path class="draw d2" d="M46 18v-8M46 94v-8M12 52H4M88 52h-8M22 28l-6-6M70 28l6-6M22 76l-6 6M70 76l6 6"/></g>
-                <path class="ray" d="M70 60 L 300 116"/>
-                <path class="draw d3 ink" d="M190 116 V 82"/>
-                <path class="draw d3 shade" d="M190 116 H 300"/>
-                <path class="draw d3 ink thin" d="M150 120 H 310"/>
+                <g class="sun"><circle class="draw" cx="38" cy="28" r="15"/><path class="draw d2" d="M38 4v-4M38 58v-6M8 28H4M72 28h-6M17 7l-3-3M59 7l3-3M17 49l-4 4M59 49l4 4"/></g>
+                <path class="ray" d="M55 36 L 166 74 L 277 112"/>
+                <path class="ray" d="M56 44 L 140 96"/>
+                <path class="draw d3 shade" d="M168 112 H 277"/>
+                <path class="draw d3 ink box" d="M140 112 V 74 H 166 V 112"/>
+                <path class="draw d3 ink thin" d="M110 114 H 300"/>
+                <g class="lbl"><text x="6" y="80">light source</text><text x="110" y="58">object</text><text x="200" y="132">shadow</text></g>
               </svg>
+              <p class="sticky" aria-hidden="true"><b>Remember!</b>A shadow forms on the side away from the light.</p>
+              <p class="hw hw-q" aria-hidden="true"><span>HW: Why are evening shadows so long?</span></p>
               <canvas id="pad" role="img" aria-label="Writing area: draw here with your pen, finger or mouse"></canvas>
-              <p class="try" id="tryHint">your turn &mdash; write here</p>
+              <p class="try" id="tryHint"><span class="try-text" id="tryText">Your turn! Write anything</span><svg class="try-arrow" viewBox="0 0 44 34" aria-hidden="true"><path d="M38 4c2 12-6 22-20 23-4 .3-8-.5-12-2"/><path d="M12 19l-6 6 8 3"/></svg></p>
             </div>
             <div class="colours" role="toolbar" aria-label="Pick an ink colour">
               <button type="button" class="ink-chip on" data-ink="#2563EB" aria-label="Blue ink"></button>

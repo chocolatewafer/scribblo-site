@@ -145,29 +145,52 @@ h2.big{font-size:clamp(40px,5.4vw,78px)}
 .ink-chip.on{transform:scale(1.35);box-shadow:0 0 0 2px #24232B,0 0 0 3.5px #fff}
 .clear{border:0;background:none;color:#CFCDE0;font:400 16px/1 var(--sans);padding:0}
 .pageno{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);background:#3A3946;color:#fff;font:600 9px/1 var(--sans);padding:5px 9px;border-radius:12px;z-index:2}
-.hw{position:absolute;left:80px;margin:0;color:#2563EB;font:700 clamp(20px,2.2vw,30px)/1 var(--hand);white-space:nowrap}
+.page{container-type:inline-size}
+.hw{position:absolute;left:80px;margin:0;color:#2563EB;font:700 clamp(19px,2vw,26px)/1 var(--hand);white-space:nowrap}
 .hw span{display:inline-block;clip-path:inset(0 100% 0 0)}
-.hw.h1{top:10px;font-size:clamp(26px,2.9vw,40px);color:#141414}
-.hw.h2{top:58px}.hw.h3{top:92px}
+.hw mark{background:linear-gradient(transparent 45%,#F7E36A 45% 90%,transparent 90%);color:inherit;padding:0 2px}
+.hw.date{top:12px;left:auto;right:46px;font-size:15px;font-weight:600;color:#7A7890}
+.hw.h1{top:5px;font-size:clamp(26px,2.7vw,36px);color:#141414}
+.hw.h1 span{background:linear-gradient(transparent 88%,#FF6B3D 88% 96%,transparent 96%)}
+.hw.h2{top:48px}.hw.h3{top:83px}
+.hw.hw-q{top:auto;bottom:96px;color:#E5372B;font-size:clamp(17px,1.7vw,21px)}
 body.ready .hw span{animation:write 1.3s steps(26) forwards}
+body.ready .hw.date span{animation-delay:.5s;animation-duration:.8s}
 body.ready .hw.h1 span{animation-delay:.9s}
 body.ready .hw.h2 span{animation-delay:2.3s;animation-duration:1.6s}
 body.ready .hw.h3 span{animation-delay:4s;animation-duration:1.6s}
+body.ready .hw.hw-q span{animation-delay:9s;animation-duration:1.8s}
 @keyframes write{to{clip-path:inset(0 0 0 0)}}
-.diagram{position:absolute;left:78px;top:136px;width:min(62%,330px);overflow:visible}
+.diagram{position:absolute;left:78px;top:122px;width:min(60%,320px);overflow:visible}
 .diagram *{fill:none;stroke:#E5372B;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
-.diagram .ink{stroke:#141414}.diagram .thin{stroke-width:2.5}
+.diagram .ink{stroke:#141414;stroke-width:4}.diagram .thin{stroke-width:2.5}
 .diagram .shade{stroke:#141414;stroke-width:9;opacity:.22}
 .diagram .ray{stroke-width:2.5;stroke-dasharray:6 7;opacity:0}
-body.ready .diagram .draw{animation:dash 1s var(--ease) 5.8s forwards}
-body.ready .diagram .d2{animation-delay:6.4s}
-body.ready .diagram .d3{animation-delay:7s}
+.diagram .lbl text{fill:#2563EB;stroke:none;font:700 17px var(--hand);opacity:0}
+.diagram .box{fill:rgba(20,20,20,.12)}
+body.ready .diagram .lbl text{animation:fade .5s 8.2s forwards}
+body.ready .diagram .lbl text:nth-child(2){animation-delay:8.5s}
+body.ready .diagram .lbl text:nth-child(3){animation-delay:8.8s}
+.sticky{position:absolute;right:48px;top:122px;width:118px;margin:0;padding:10px 11px 12px;background:#FFF1A8;color:#4A3B00;font:600 15px/1.1 var(--hand);
+  transform:rotate(3deg);box-shadow:2px 4px 0 rgba(20,20,20,.12);opacity:0;z-index:1}
+.sticky b{display:block;color:#C2410C;font-size:17px;margin-bottom:3px}
+body.ready .sticky{animation:stick .6s var(--spring) 10.2s forwards}
+@keyframes stick{from{opacity:0;transform:rotate(12deg) scale(.6)}to{opacity:1;transform:rotate(3deg)}}
+@container (max-width:520px){.sticky{display:none}}
+@media (min-width:601px){@container (max-width:520px){.page .hw.hw-q{display:none}}}
+@container (max-width:290px){.page .diagram{width:60%}.page .hw.h3{font-size:13.5px}.page .hw.hw-q{top:calc(138px + 24.5cqw)}}
 body.ready .diagram .ray{animation:fade .6s 7.6s forwards}
 @keyframes fade{to{opacity:1}}
 #pad{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:crosshair;z-index:1}
 #pad.armed{touch-action:none}
-.try{position:absolute;right:46px;bottom:34px;margin:0;font:700 22px/1 var(--hand);color:#C2410C;transform:rotate(-4deg);transition:opacity .4s;pointer-events:none;z-index:1}
-.try::after{content:"";display:inline-block;width:18px;height:18px;margin-left:6px;border-right:2.5px solid currentColor;border-bottom:2.5px solid currentColor;transform:rotate(45deg) translate(-4px,-4px)}
+.try{position:absolute;right:26px;bottom:28px;margin:0;display:flex;align-items:flex-start;gap:2px;font:700 22px/1 var(--hand);color:#C2410C;
+  transform:rotate(-3deg);transition:opacity .4s;pointer-events:none;z-index:1;animation:nudge 2.6s ease-in-out infinite}
+.try-text{background:linear-gradient(transparent 62%,rgba(255,107,61,.18) 62% 92%,transparent 92%);padding:0 3px}
+.try-arrow{width:34px;height:26px;margin-top:8px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;order:-1}
+@keyframes nudge{0%,100%{translate:0 0}50%{translate:-3px -3px}}
+.morph{position:fixed;z-index:30;display:none;background:var(--ink);pointer-events:none;box-shadow:6px 6px 0 rgba(20,20,20,.18)}
+.morph i{position:absolute;inset:var(--in,8px);border-radius:inherit;opacity:var(--screen,1);
+  background:#fff repeating-linear-gradient(to bottom,transparent 0 22px,#C9D6EE 22px 24px)}
 .try.gone{opacity:0}
 
 /* ---------- strip ---------- */
@@ -396,13 +419,10 @@ body.ready .coppi-dock{opacity:1}
   .panel{padding:92px 0 64px}
   .people,.tiles{grid-template-columns:1fr}
   .device{padding:8px;border-radius:22px;transform:none}
-  .app{border-radius:15px;aspect-ratio:3/3.4}
+  .app{border-radius:15px}
   .tools .t:nth-child(n+6){display:none}
   .app-title small{display:none}
-  .page::before{left:44px}
-  .hw{left:52px}
-  .diagram{left:50px;width:78%}
-  .try{right:38px;font-size:19px}
+  .try{right:38px}
   .coppi-dock{width:84px;right:8px;bottom:6px}
   .bubble{display:none}
   .tile-body svg{max-height:150px}
@@ -417,7 +437,54 @@ body.ready .coppi-dock{opacity:1}
   .foot{flex-direction:column;align-items:center;text-align:center}
   .foot .right{text-align:center}
   .sheet-card{transform:none}
+  /* phone fixes for every option */
+  .eyebrow{font-size:11px;letter-spacing:.16em;line-height:1.5}
+  .coppi-dock{transition:opacity .4s, transform .5s var(--spring)}
+  .coppi-dock.tuck{transform:translateX(58%) rotate(-12deg)}
+  .rail,.sticky{display:none}
+  .page::before{left:30px}
+  .hw{left:40px}
+  .hw.h1{font-size:26px}.hw.h2,.hw.h3{font-size:clamp(14px,5.4cqw,17px)}.hw.date{display:none}.hw.hw-q{font-size:clamp(13px,5cqw,15px);bottom:auto;top:calc(138px + 31cqw)}
+  .app-title b{max-width:70px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .diagram .lbl text{font-size:19px}
+  .diagram{left:30px;width:76%;top:116px}
+  .app{aspect-ratio:3/3.8}
+  .try{right:40px;bottom:38px;font-size:19px}
+  .try-arrow{width:26px;height:20px;margin-top:6px}
+
+  /* hero on phones: headline, live demo, the store bar, then the words */
+  .hero .copy{display:contents}
+  .hero-grid{gap:0}
+  .hero .eyebrow{order:1}
+  .hero .big{order:2;font-size:46px;margin-bottom:22px}
+  .hero .stage{order:3;margin-bottom:22px}
+  .hero .get{order:4;margin-bottom:26px;transform:none!important}
+  .hero .lede{order:5;margin-bottom:0}
+  .hero .store small{display:none}
+  .hero .store{flex-direction:row;justify-content:center;gap:7px;padding:13px 4px}
+
+  /* last screen on phones: everything, footer included, fits on one screen */
+  .cta{padding:84px 0 18px}
+  .cta .eyebrow{margin-bottom:14px}
+  .cta h2.big{font-size:38px;margin-bottom:16px}
+  .badge{width:92px;height:92px;margin-bottom:16px}
+  .badge span{width:44px;height:44px}
+  .cta .stores{background:none;border:0;padding:0;gap:8px;box-shadow:none}
+  .cta .store{flex-direction:row;justify-content:center;gap:6px;padding:9px 4px;color:var(--ink);border:2px solid var(--ink);border-radius:40px}
+  .cta .store small{display:none}
+  .cta .store svg{width:16px;height:16px}
+  .cta .store + .store::before{display:none}
+  .cta .store:hover{background:var(--ink);color:#fff}
+  .pencil{width:30px;margin:18px 0 0}
+  .foot{margin-top:22px;gap:12px;font-size:12.5px}
+  .foot p{margin:4px 0}
+  .foot a{margin:0 7px;white-space:nowrap;display:inline-block}
+  .cta .store{min-width:0}
+  .cta .store span{font-size:13px}
+  .foot .small-caps{margin-bottom:2px}
 }
+
+@media (max-width:360px){.cta .store svg{display:none}.cta .store span{font-size:12.5px}}
 
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -426,7 +493,7 @@ body.ready .coppi-dock{opacity:1}
   .draw,.dd,.trace,.wobble{stroke-dashoffset:0}
   .hw span,.tw,.typed{clip-path:none}
   .hlbar{transform:none}.perfect,.loop{opacity:1}.wobble{opacity:0}
-  .diagram .ray{opacity:1}
+  .diagram .ray,.diagram .lbl text,.sticky{opacity:1}
   .e,.el,.s,.tracer{display:none}
   .coppi,.coppi-shadow{animation:none!important}
   .loader{display:none}
