@@ -206,7 +206,7 @@ body.ready .diagram .ray{animation:fade .6s 7.6s forwards}
 /* ---------- who ---------- */
 .people{list-style:none;margin:46px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
 .person{border:3px solid var(--ink);border-radius:24px;padding:18px 20px 24px;box-shadow:8px 8px 0 var(--ink);transition:transform .45s var(--spring)}
-.person:nth-child(odd){--r:-1.5deg}.person:nth-child(even){--r:1.5deg}
+.p-teach{--r:-1.5deg}.p-write{--r:1.5deg}.p-study{--r:-1.5deg}.p-life{--r:1.5deg}
 .person.in{transform:rotate(var(--r))}
 .person:hover{transform:rotate(0) translateY(-8px)}
 .art-fig{margin:0 0 8px;height:160px;display:flex;align-items:center;justify-content:center;overflow:visible}
@@ -396,6 +396,7 @@ body.ready .coppi-dock{opacity:1}
 .js .tile.reveal.in:nth-child(even){transform:rotate(1.2deg)}
 .js .tile.reveal.in:hover{transform:rotate(0) translateY(-8px)}
 .js .person.reveal,.js .tile.reveal{transition:opacity .9s var(--ease), transform .45s var(--spring)}
+.js .person.reveal{transition:opacity .9s var(--ease), transform .45s var(--spring), scale .35s var(--spring), box-shadow .3s}
 .js .person.reveal.in:hover{transform:rotate(0) translateY(-8px)}
 
 /* ---------- responsive ---------- */
@@ -503,8 +504,8 @@ img{-webkit-user-drag:none}
   background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 16'%3E%3Cpath d='M2 3c8 0 14 3 20 10M22 13l-7 0M22 13l-1-7' fill='none' stroke='%23C2410C' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E")}
 .people .person{cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .people .person img{-webkit-user-drag:none;pointer-events:none}
-.person.dragging{z-index:6;position:relative;cursor:grabbing;transition:none!important;scale:1.05;box-shadow:16px 18px 0 var(--ink)}
-.people.sorting .person:not(.dragging){transition:transform .45s var(--spring)}
+.person.dragging,.js .person.reveal.in.dragging,.js .person.reveal.in.dragging:hover{z-index:6;position:relative;cursor:grabbing;transition:box-shadow .2s,scale .2s;transform:rotate(0deg);scale:1.05;box-shadow:16px 18px 0 var(--ink)}
+.people.sorting .person:not(.dragging),.people.sorting .person:not(.dragging):hover{transform:rotate(var(--r))}
 
 /* writing: tap the sheet to turn the page; a page waits underneath */
 .art.demo{position:relative}

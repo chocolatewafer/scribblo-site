@@ -72,34 +72,41 @@
     if (clear) clear.addEventListener('click', () => { strokes = []; redraw(); });
   }
 
-  /* 2. Drag the "who it's for" cards into your own order */
+  /* 2. Drag the "who it's for" cards into your own order.
+     The four spots are measured once when a card is picked up, and the drop spot is worked out from those fixed
+     spots (not from whatever card happens to be under the pointer, which is mid-slide and would swap straight back). */
   const people = $('.people');
   if (people) {
     let drag = null;
-    const flip = (before) => {
-      if (reduce) return;
-      $$('.person', people).forEach(el => {
-        if (drag && el === drag.el) return;
-        const a = before.get(el), b = el.getBoundingClientRect();
-        const dx = a.left - b.left, dy = a.top - b.top;
-        if (dx || dy) el.animate([{ translate: `${dx}px ${dy}px` }, { translate: '0 0' }], { duration: 380, easing: 'cubic-bezier(.3,1.3,.5,1)' });
-      });
+    const cards = () => $$('.person', people);
+    const slide = (el, from) => {
+      const to = el.getBoundingClientRect();
+      const dx = from.left - to.left, dy = from.top - to.top;
+      if (!dx && !dy) return;
+      el.animate([{ translate: `${dx}px ${dy}px` }, { translate: '0px 0px' }], { duration: 360, easing: 'cubic-bezier(.25,1.1,.4,1)' });
     };
-    const follow = (x, y) => {
+    const follow = () => {
       const el = drag.el;
       el.style.translate = '0px 0px';
       const r = el.getBoundingClientRect();
-      el.style.translate = `${x - drag.ox - r.left}px ${y - drag.oy - r.top}px`;
+      el.style.translate = `${drag.x - drag.ox - r.left}px ${drag.y - drag.oy - r.top}px`;
     };
     const begin = () => {
       drag.on = true;
+      const box = people.getBoundingClientRect();
+      // the fixed spots, relative to the card list so scrolling mid-drag doesn't matter
+      drag.slots = cards().map(c => { const r = c.getBoundingClientRect(); return { l: r.left - box.left, t: r.top - box.top, r: r.right - box.left, b: r.bottom - box.top }; });
       drag.el.classList.add('dragging');
       people.classList.add('sorting');
-      follow(drag.x, drag.y);
+      follow();
+    };
+    const spotUnder = () => {
+      const box = people.getBoundingClientRect(), x = drag.x - box.left, y = drag.y - box.top;
+      return drag.slots.findIndex(s => x >= s.l && x <= s.r && y >= s.t && y <= s.b);
     };
     people.addEventListener('pointerdown', e => {
       const el = e.target.closest('.person');
-      if (!el || e.button > 0) return;
+      if (!el || e.button > 0 || drag) return;
       const r = el.getBoundingClientRect();
       drag = { el, id: e.pointerId, sx: e.clientX, sy: e.clientY, x: e.clientX, y: e.clientY, ox: e.clientX - r.left, oy: e.clientY - r.top, on: false, touch: e.pointerType === 'touch' };
       // fingers: hold still for a moment to pick the card up, so a normal swipe still scrolls
@@ -109,24 +116,21 @@
     addEventListener('pointermove', e => {
       if (!drag || e.pointerId !== drag.id) return;
       drag.x = e.clientX; drag.y = e.clientY;
-      const moved = Math.hypot(drag.x - drag.sx, drag.y - drag.sy);
       if (!drag.on) {
+        const moved = Math.hypot(drag.x - drag.sx, drag.y - drag.sy);
         if (drag.touch) { if (moved > 10) { clearTimeout(drag.timer); drag = null; } return; }
         if (moved < 6) return;
         begin();
       }
-      follow(drag.x, drag.y);
-      drag.el.style.pointerEvents = 'none';
-      const under = document.elementFromPoint(drag.x, drag.y);
-      drag.el.style.pointerEvents = '';
-      const over = under && under.closest('.person');
-      if (!over || over === drag.el || over.parentNode !== people) return;
-      const cards = $$('.person', people);
-      const before = new Map(cards.map(c => [c, c.getBoundingClientRect()]));
-      const from = cards.indexOf(drag.el), to = cards.indexOf(over);
-      people.insertBefore(drag.el, from < to ? over.nextSibling : over);
-      flip(before);
-      follow(drag.x, drag.y);
+      const list = cards(), from = list.indexOf(drag.el), to = spotUnder();
+      if (to >= 0 && to !== from) {
+        const others = list.filter(c => c !== drag.el);
+        const before = new Map(others.map(c => [c, c.getBoundingClientRect()]));   // where they are on screen right now, mid-slide included
+        others.forEach(c => c.getAnimations().forEach(a => { if (a.effect && a.effect.getKeyframes().some(k => 'translate' in k)) a.cancel(); }));
+        people.insertBefore(drag.el, others[to] || null);
+        if (!reduce) others.forEach(c => slide(c, before.get(c)));
+      }
+      follow();
     });
     const drop = e => {
       if (!drag || (e && e.pointerId !== drag.id)) return;
@@ -134,15 +138,16 @@
       const { el, on } = drag;
       drag = null;
       if (!on) return;
-      const t = el.style.translate;
+      const from = el.getBoundingClientRect();
       el.style.translate = '';
       el.classList.remove('dragging');
       people.classList.remove('sorting');
-      if (!reduce) el.animate([{ translate: t }, { translate: '0 0' }], { duration: 420, easing: 'cubic-bezier(.3,1.4,.5,1)' });
+      if (!reduce) slide(el, from);
     };
     addEventListener('pointerup', drop);
     addEventListener('pointercancel', drop);
     people.addEventListener('dragstart', e => e.preventDefault());
+    addEventListener('resize', () => { if (drag) drop(); });
   }
 
   /* 3. Classroom cards: tap for another equation, graph, circuit or simulation */
